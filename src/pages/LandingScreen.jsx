@@ -6,7 +6,7 @@ const LandingScreen = () => {
 
   return (
     <div className="flex items-center justify-center h-screen text-[#F7F8F9]">
-      <div className="w-[375px] h-[812px] px-6 bg-[#F7F8F9]">
+      <div className="w-[375px] h-[812px] px-6 bg-[#F7F8F9] border">
         {/* Heading */}
         <h1 className="text-2xl font-medium mt-[549px] text-[#1D2226] mb-2">
           Welcome to PopX

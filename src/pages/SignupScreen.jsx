@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom';
 
 const SignupScreen = () => {
   // useStates for input
@@ -9,6 +10,17 @@ const SignupScreen = () => {
   const [companyName, setCompanyName] = useState('');
   const [isAgency, setIsAgency] = useState('yes');
 
+  const navigate = useNavigate();
+
+  // Handle Signup function
+  const handleSignUP = () => {
+    if (!fullName || !phoneNumber || !email || !password || !companyName) {
+      console.log("fill all fields")
+    } else {
+      navigate('/login');
+    }
+  }
+
   // Handle submit function
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -16,7 +28,7 @@ const SignupScreen = () => {
 
   return (
     <div className='flex items-center justify-center text-[#F7F8F9]'>
-      <div className='w-[375px] h-[812px] px-6 bg-[#F7F8F9]'>
+      <div className='w-[375px] h-[812px] px-6 bg-[#F7F8F9] border'>
         {/* Heading */}
         <h1 className='text-2xl w-[188px] mt-[40px] font-medium font-rubik text-[#1D2226] mb-6'>Create your PopX account</h1>
 
@@ -34,6 +46,7 @@ const SignupScreen = () => {
               placeholder='Enter full Name'
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
+              required
             />
           </div>
 
@@ -46,6 +59,7 @@ const SignupScreen = () => {
               placeholder='Enter phone number'
               value={phoneNumber}
               onChange={(e) => setPhoneNumber(e.target.value)}
+              required
             />
           </div>
 
@@ -58,6 +72,7 @@ const SignupScreen = () => {
               placeholder='Enter email address'
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              required
             />
           </div>
 
@@ -66,10 +81,11 @@ const SignupScreen = () => {
             <label className='absolute -top-2 left-2 px-2 text-[#6C25FF] text-[13px] bg-[#F7F8F9]'>Password<span className='text-[#DD4A3D]'>*</span> </label>
             <input
               className='border rounded-md w-full bg-[#F7F8F9] py-2 px-4 border-[#CBCBCB] text-[#1D2226] focus:outline-none'
-              type='email'
+              type='password'
               placeholder='Enter password'
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              required
             />
           </div>
 
@@ -78,10 +94,11 @@ const SignupScreen = () => {
             <label className='absolute -top-2 left-2 px-2 text-[#6C25FF] text-[13px] bg-[#F7F8F9]'>Company name<span className='text-[#DD4A3D]'>*</span></label>
             <input
               className='border rounded-md w-full bg-[#F7F8F9] py-2 px-4 border-[#CBCBCB] text-[#1D2226] focus:outline-none'
-              type='email'
+              type='text'
               placeholder='Enter company name'
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
+              required
             />
           </div>
 
@@ -122,7 +139,7 @@ const SignupScreen = () => {
           {/* Create Account Button */}
           <button
             className='border rounded-md w-full bg-[#6C25FF] text-[16px] text-[#FFFFFF] py-2 text-center font-medium mt-52'
-            disabled
+            onClick={handleSignUP}
           >
             Create Account
           </button>

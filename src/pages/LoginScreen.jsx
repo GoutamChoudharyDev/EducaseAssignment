@@ -1,21 +1,32 @@
 import { useState } from "react";
-
+import { useNavigate } from "react-router-dom";
 const LoginScreen = () => {
   // useStates for input
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+
+  const navigate = useNavigate();
 
   // Handle submit function
   const handleSubmit = (e) => {
     e.preventDefault();
   }
 
+  // Handle login function
+  const handleLogin = () => {
+    if (!email || !password) {
+      console.log("both fields are required!");
+    } else{
+      navigate('/profile')
+    }
+  }
+
   return (
     <div className='flex items-center justify-center text-[#F7F8F9]'>
-      <div className='w-[375px] h-[812px] px-6 bg-[#F7F8F9]'>
+      <div className='w-[375px] h-[812px] px-6 bg-[#F7F8F9] border'>
         {/* Heading */}
         <h1 className='text-2xl w-[188px] mt-[40px] font-medium font-rubik text-[#1D2226] mb-2'>Signin to your PopX account</h1>
-        <p className='text-lg text-[#1D2226] mb-6 font-rubik'>Lorem ipsum dolor sit amet, consectetur adipiscing elit,</p>
+        <p className='text-lg text-[#1D2226] opacity-[60%] font-regular mb-6 font-rubik'>Lorem ipsum dolor sit amet, consectetur adipiscing elit,</p>
 
         {/* form */}
         <form
@@ -31,6 +42,7 @@ const LoginScreen = () => {
               placeholder='Enter email address'
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              required
             />
           </div>
 
@@ -43,13 +55,14 @@ const LoginScreen = () => {
               placeholder='Enter password'
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              required
             />
           </div>
 
           {/* Login Button */}
           <button
             className='border rounded-md w-full bg-[#CBCBCB] text-[16px] py-2 text-center font-medium'
-            disabled
+            onClick={handleLogin}
           >
             Login
           </button>
